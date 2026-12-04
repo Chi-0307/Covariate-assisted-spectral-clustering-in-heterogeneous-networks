@@ -1265,7 +1265,7 @@ future_lapply(names(lc_prop_list_hetcov_la), function(nm) {
   )
   
   ylim_all <- c(0,1)
-
+  
   
   plot(
     years, lc_prop_list_hetcov_la[[nm]],
@@ -1290,7 +1290,7 @@ future_lapply(names(lc_prop_list_hetcov_la), function(nm) {
   
   legend(
     "bottomleft",
-    legend = c("Het-Cov", "Hom-Cov", "Het", "Hom"),
+    legend = c("Multi-Cov-SC", "Uni-Cov-SC", "Multi-SC", "Uni-SC"),
     col = c("red3", "royalblue1", "tan4", "limegreen"),
     pch = c(16, 17, 15, 18),
     lwd = 1.2,
@@ -1310,8 +1310,8 @@ future_lapply(names(lc_prop_list_hetcov_la), function(nm) {
 
 ## largest cluster ####
 
-largest_cl_yhnc_brics = c(lc_prop_list_yhnc_brics$lc_gdp_hetnocov)#c(3/4,3/4,3/4,3/4,3/4,3/4,2/4,2/4,2/4,2/4,2/4)
-largest_cl_nhnc_brics = c(lc_prop_list_nhnc_brics$lc_gdp_homnocov)#c(4/4,3/4,2/4,3/4,3/4,2/4,3/4,2/4,3/4,3/4,3/4)
+largest_cl_yhnc_brics = c(lc_prop_list_yhnc_brics$lc_gdp_hetnocov)
+largest_cl_nhnc_brics = c(lc_prop_list_nhnc_brics$lc_gdp_homnocov)
 
 future_lapply(names(lc_prop_list_hetcov_brics), function(nm) {
   
@@ -1321,7 +1321,7 @@ future_lapply(names(lc_prop_list_hetcov_brics), function(nm) {
   )
   
   ylim_all <- c(0,1)
-
+  
   
   plot(
     years, lc_prop_list_hetcov_brics[[nm]],
@@ -1346,7 +1346,7 @@ future_lapply(names(lc_prop_list_hetcov_brics), function(nm) {
   
   legend(
     "bottomleft",
-    legend = c("Het-Cov", "Hom-Cov", "Het", "Hom"),
+    legend = c("Multi-Cov-SC", "Uni-Cov-SC", "Multi-SC", "Uni-SC"),
     col = c("red3", "royalblue1", "tan4", "limegreen"),
     pch = c(16, 17, 15, 18),
     lwd = 1.2,
@@ -1375,7 +1375,7 @@ future_lapply(names(china_prop_list_hetcov_brics), function(nm) {
   )
   
   ylim_all <- c(0,1)
-
+  
   
   plot(
     years, china_prop_list_hetcov_brics[[nm]],
@@ -1400,7 +1400,7 @@ future_lapply(names(china_prop_list_hetcov_brics), function(nm) {
   
   legend(
     "bottomleft",
-    legend = c("Het-Cov", "Hom-Cov", "Het", "Hom"),
+    legend = c("Multi-Cov-SC", "Uni-Cov-SC", "Multi-SC", "Uni-SC"),
     col = c("red3", "royalblue1", "tan4", "limegreen"),
     pch = c(16, 17, 15, 18),
     lwd = 1.2,
@@ -1429,7 +1429,7 @@ future_lapply(names(rus_prop_list_hetcov_brics), function(nm) {
   )
   
   ylim_all <- c(0,1)
-
+  
   
   plot(
     years, rus_prop_list_hetcov_brics[[nm]],
@@ -1454,7 +1454,7 @@ future_lapply(names(rus_prop_list_hetcov_brics), function(nm) {
   
   legend(
     "bottomleft",
-    legend = c("Het-Cov", "Hom-Cov", "Het", "Hom"),
+    legend = c("Multi-Cov-SC", "Uni-Cov-SC", "Multi-SC", "Uni-SC"),
     col = c("red3", "royalblue1", "tan4", "limegreen"),
     pch = c(16, 17, 15, 18),
     lwd = 1.2,
@@ -1517,7 +1517,7 @@ future_lapply(names(lc_prop_list_hetcov_sco), function(nm) {
   
   legend(
     "bottomleft",
-    legend = c("Het-Cov", "Hom-Cov", "Het", "Hom"),
+    legend = c("Multi-Cov-SC", "Uni-Cov-SC", "Multi-SC", "Uni-SC"),
     col = c("red3", "royalblue1", "tan4", "limegreen"),
     pch = c(16, 17, 15, 18),
     lwd = 1.2,
@@ -1569,7 +1569,7 @@ future_lapply(names(china_prop_list_hetcov_sco), function(nm) {
   
   legend(
     "bottomleft",
-    legend = c("Het-Cov", "Hom-Cov", "Het", "Hom"),
+    legend = c("Multi-Cov-SC", "Uni-Cov-SC", "Multi-SC", "Uni-SC"),
     col = c("red3", "royalblue1", "tan4", "limegreen"),
     pch = c(16, 17, 15, 18),
     lwd = 1.2,
@@ -1621,7 +1621,7 @@ future_lapply(names(rus_prop_list_hetcov_sco), function(nm) {
   
   legend(
     "bottomleft",
-    legend = c("Het-Cov", "Hom-Cov", "Het", "Hom"),
+    legend = c("Multi-Cov-SC", "Uni-Cov-SC", "Multi-SC", "Uni-SC"),
     col = c("red3", "royalblue1", "tan4", "limegreen"),
     pch = c(16, 17, 15, 18),
     lwd = 1.2,
@@ -1696,7 +1696,7 @@ future_lapply(names(lc_prop_list_hetcov_eu90_00), function(nm) {
   
   legend(
     "bottomleft",
-    legend = c("Het-Cov", "Hom-Cov", "Het", "Hom"),
+    legend = c("Multi-Cov-SC", "Uni-Cov-SC", "Multi-SC", "Uni-SC"),
     col = c("red3", "royalblue1", "tan4", "limegreen"),
     pch = c(16, 17, 15, 18),
     lwd = 1.2,
@@ -1770,7 +1770,7 @@ future_lapply(names(usa_prop_list_hetcov_eu90_00), function(nm) {
   
   legend(
     "bottomleft",
-    legend = c("Het-Cov", "Hom-Cov", "Het", "Hom"),
+    legend = c("Multi-Cov-SC", "Uni-Cov-SC", "Multi-SC", "Uni-SC"),
     col = c("red3", "royalblue1", "tan4", "limegreen"),
     pch = c(16, 17, 15, 18),
     lwd = 1.2,
@@ -1844,7 +1844,7 @@ future_lapply(names(rus_prop_list_hetcov_eu90_00), function(nm) {
   
   legend(
     "bottomleft",
-    legend = c("Het-Cov", "Hom-Cov", "Het", "Hom"),
+    legend = c("Multi-Cov-SC", "Uni-Cov-SC", "Multi-SC", "Uni-SC"),
     col = c("red3", "royalblue1", "tan4", "limegreen"),
     pch = c(16, 17, 15, 18),
     lwd = 1.2,
