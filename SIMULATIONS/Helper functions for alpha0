@@ -7,6 +7,7 @@
 #    Number of types has been hardcoded to T = 2.
 # 2. Contains four main functions that compute the number of misclustered nodes
 #    for both types corresponding to hetcov, homcov, het and hom clusterings.
+## USES ALPHA_0(BALANCING VALUE) AS OPTIMAL ALPHA. USE NORMAL COVARIATES(NOT BERNOULLI)
 ################################################################################
 
 library(RSpectra)
@@ -398,14 +399,34 @@ homogeneous_cov_sbm <- function(d, r, n, K = 3, T = 2, R = 3) {
   expected_X_type1 = Z_type1 %*% M_type1
   expected_X_type2 = Z_type2 %*% M_type2
   
-  ### generate covariate matrix X ###
+  ### generate covariate matrix X : BERNOULLI###
+  # X1 = matrix(
+  #   rbinom(nrow(Z_type1) * R, 1, expected_X_type1),
+  #   nrow = nrow(Z_type1), ncol = R
+  # )
+  # 
+  # X2 = matrix(
+  #   rbinom(nrow(Z_type2) * R, 1, expected_X_type2),
+  #   nrow = nrow(Z_type2), ncol = R
+  # )
+  # 
+  
+  ### generate covariate matrix X : NORMAL###
   X1 = matrix(
-    rbinom(nrow(Z_type1) * R, 1, expected_X_type1),
+    rnorm(
+      nrow(Z_type1) * R,
+      mean = as.vector(expected_X_type1),
+      sd = sqrt(0.1)
+    ),
     nrow = nrow(Z_type1), ncol = R
   )
   
   X2 = matrix(
-    rbinom(nrow(Z_type2) * R, 1, expected_X_type2),
+    rnorm(
+      nrow(Z_type2) * R,
+      mean = as.vector(expected_X_type2),
+      sd = sqrt(0.1)
+    ),
     nrow = nrow(Z_type2), ncol = R
   )
   
@@ -620,11 +641,22 @@ het_cov_sbm <- function(d, r, r3, n, K = 3, T = 2, R = 3) {
   ### expected value of X given Z ###
   expected_X = Z %*% M
   
-  ### generate covariate matrix X ###
+  ### generate covariate matrix X: BERNOULLI###
+  # X = matrix(
+  #   rbinom(n * R, 1, expected_X),
+  #   nrow = n, ncol = R
+  # )
+  
+  ### generate covariate matrix X : NORMAL ###
   X = matrix(
-    rbinom(n * R, 1, expected_X),
+    rnorm(
+      n * R,
+      mean = as.vector(expected_X),
+      sd = sqrt(0.1)
+    ),
     nrow = n, ncol = R
   )
+  
   
   ### calculating degrees of the nodes ###
   degrees = rowSums(A)
@@ -653,4 +685,3 @@ het_cov_sbm <- function(d, r, r3, n, K = 3, T = 2, R = 3) {
   
   return(list(number_of_misclassified_type1, number_of_misclassified_type2))
 }
- 
