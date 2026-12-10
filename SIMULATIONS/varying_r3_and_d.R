@@ -686,7 +686,7 @@ legend(
   lwd = 2,
   bty = "n",     # removes box
   cex = 0.8,
-  y.intersp = 0.5
+  y.intersp = 2 # seperation between red and blck legend
   
 )
 
@@ -743,7 +743,7 @@ legend(
   lwd = 2,
   bty = "n",     # removes box
   cex = 0.8,
-  y.intersp = 0.5
+  y.intersp = 2
   
 )
 
