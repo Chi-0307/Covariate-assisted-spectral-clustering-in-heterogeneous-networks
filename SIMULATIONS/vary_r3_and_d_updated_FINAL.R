@@ -15,7 +15,7 @@ suppressPackageStartupMessages({
 
 # Load the simulation/model functions.
 # Change this path if the helper file is stored elsewhere on your computer.
-source("D:/HET_COV_SBM_CODE/SIMULATIONS/Helper functions for alpha0.R")
+source("SIMULATIONS/Helper functions for alpha0.R")
 
 # Main settings ---------------------------------------------------------------
 nsim <- 100                 # no of monte carlo replications
