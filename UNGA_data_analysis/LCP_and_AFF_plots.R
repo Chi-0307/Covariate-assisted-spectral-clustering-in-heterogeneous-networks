@@ -13,8 +13,8 @@ library(future.apply)
 library(parallel)
 
 ## 
-source("unga_metrics.R")
-source('Helpers.R')
+source("UNGA_data_analysis/unga_metrics.R")
+source('UNGA_data_analysis/Helpers.R')
 
 
 n_workers <- max(1, parallel::detectCores() - 1)
