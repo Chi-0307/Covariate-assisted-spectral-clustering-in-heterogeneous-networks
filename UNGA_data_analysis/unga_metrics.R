@@ -1,75 +1,101 @@
 
+###############################################################################
+# LCP AND AFF FUNCTION
+###############################################################################
 
-###### affiliation and largest cluster proportion #########################################################
-
-
-unga_proportion_metrics <- function(member_country_list, cluster_map, affiliation_countries){
+unga_proportion_metrics <- function(member_country_list,
+                                    cluster_map,
+                                    affiliation_countries) {
   
-  out1 <- cluster_map[toupper(cluster_map$country) %in% toupper(member_country_list), ]
-  out1$country <- toupper(out1$country)
+  country_names <- toupper(trimws(as.character(cluster_map$country)))
+  cluster_labels <- as.character(cluster_map$cluster)
   
-  split = split(out1$country,out1$cluster)
+  members <- unique(toupper(trimws(as.character(member_country_list))))
   
-  ## largest cluster prop ##
-  ## member countries ####
-  members <- toupper(member_country_list)
+  affiliation_countries <- unique(
+    toupper(trimws(as.character(affiliation_countries)))
+  )
   
-  ## Step 1: identify largest cluster by size
-  cluster_sizes <- sapply(split, length)
-  largest_cluster <- split[[which.max(cluster_sizes)]]
+  ## Keep valid country-cluster assignments
+  valid <- !is.na(country_names) & country_names != "" &
+    !is.na(cluster_labels) & cluster_labels != ""
   
-  ## Step 2:  proportion in the largest cluster
-  prop_largest_cluster <- sum(largest_cluster %in% members) / length(members)
+  full_map <- data.frame(
+    country = country_names[valid],
+    cluster = cluster_labels[valid],
+    stringsAsFactors = FALSE
+  )
   
-  
-  ## affiliation ###
-  ## Identify cluster containing affiliationg countries (china, russia, usa etc.)
-  affiliation_countries<-toupper(affiliation_countries)
-  
-  
-  ## Identify cluster containing USA, China and Russia
-  idx_us <- which(sapply(split, function(cl) "UNITED STATES" %in% cl)) 
-  #### !!! mind that you should not write 'USA' instead of 'UNITED STATES' anywhere in the code
-
-  idx_china <- which(sapply(split, function(cl) "CHINA" %in% cl))
-  
-  idx_rus   <- which(sapply(split, function(cl) "RUSSIA" %in% cl))
-  
-  cluster_us <- if (length(idx_us) > 0) split[[idx_us]] else NULL
-  cluster_china <- if (length(idx_china) > 0) split[[idx_china]] else NULL
-  cluster_rus  <- if (length(idx_rus) > 0)   split[[idx_rus]]   else NULL
-  
-  ## Proportion with usa
-  if ("UNITED STATES" %in% affiliation_countries == TRUE){  ### dont write usa!
-    prop_usa <- if (!is.null(cluster_us)) {
-      sum(members %in% cluster_us) / length(members)
-    } else 0
-  }else{
-    prop_usa <-"not_applicable"
-  }
-
-  
-  ## Proportion with china
-  if ("CHINA" %in% affiliation_countries == TRUE){
-    prop_china <- if (!is.null(cluster_china)) {
-      sum(members %in% cluster_china) / length(members)
-    } else 0
-  }else{
-    prop_china <-"not_applicable"
+  ## One cluster assignment per country
+  if (anyDuplicated(full_map$country)) {
+    stop("cluster_map must have only one cluster assignment per country.")
   }
   
+  ## Group members present in UNGA data in year y
+  group_map <- full_map[
+    full_map$country %in% members,
+    ,
+    drop = FALSE
+  ]
   
-  ## Proportion with Russia
-  if ("RUSSIA" %in% affiliation_countries == TRUE){
-    prop_russia <- if (!is.null(cluster_rus)) {
-      sum(members %in% cluster_rus) / length(members)
-    } else 0
-  }else{
-    prop_russia <-"not_applicable"
+  n_members_y <- nrow(group_map)
+  
+  ## Handle no observed group members
+  if (n_members_y == 0L) {
+    return(list(
+      prop_us = NA_real_,
+      prop_ch = NA_real_,
+      prop_rus = NA_real_,
+      prop_lc = NA_real_
+    ))
   }
-
-  return(list(prop_us = prop_usa, prop_ch = prop_china, prop_rus = prop_russia, prop_lc = prop_largest_cluster))  
-
+  
+  ###########################################################################
+  ## LARGEST CLUSTER PROPORTION
+  ###########################################################################
+  
+  cluster_sizes <- table(group_map$cluster)
+  
+  prop_lc <- as.numeric(max(cluster_sizes) / n_members_y)
+  
+  ###########################################################################
+  ## REFERENCE COUNTRY AFFILIATION
+  ###########################################################################
+  
+  calculate_aff <- function(reference_country) {
+    
+    if (!(reference_country %in% affiliation_countries)) {
+      return("not_applicable")
+    }
+    
+    ## Identify reference country using FULL cluster map
+    ref_row <- full_map[
+      full_map$country == reference_country,
+      ,
+      drop = FALSE
+    ]
+    
+    if (nrow(ref_row) == 0L) {
+      return(NA_real_)
+    }
+    
+    ref_cluster <- ref_row$cluster[1]
+    
+    ## Proportion of group members in reference country's cluster
+    as.numeric(
+      sum(group_map$cluster == ref_cluster) / n_members_y
+    )
+  }
+  
+  prop_usa <- calculate_aff("UNITED STATES")
+  prop_china <- calculate_aff("CHINA")
+  prop_russia <- calculate_aff("RUSSIA")
+  
+  return(list(
+    prop_us = prop_usa,
+    prop_ch = prop_china,
+    prop_rus = prop_russia,
+    prop_lc = prop_lc
+  ))
 }
 
- 
