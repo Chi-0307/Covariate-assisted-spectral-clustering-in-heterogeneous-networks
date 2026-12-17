@@ -2,7 +2,7 @@
 ## It loads the unga metric function. Unga metric function gives affiliation plots and LCP plots.
 ## It preloads the basic het-cov,hom-cov,het and hom functions, each of which produces a cluster map i.e a clustering of the countries into 3 clusters
 ## This code produces LCP plots for BRICS,SCO,LA(for each of the methods).
-## Also produces plots for Affiliation for the above mentioned organizations(for each of the methods).
+## Also produces plots for Affiliation for the mentioned organizations(for each of the methods).
 ## calculating affiliations and lc proportions for different years for different institutions(say, sco, eu, brics etc.)
 ###############################################################################
 # UNGA clustering: BRICS, SCO, and LA only
