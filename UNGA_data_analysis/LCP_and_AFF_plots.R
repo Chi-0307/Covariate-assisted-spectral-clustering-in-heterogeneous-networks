@@ -483,35 +483,6 @@ plot_group_metric(
 )
 
 
-# ## Plot 8: Latin America China affiliation
-# 
-# plot_group_metric(
-#   
-#   group_name = "Latin America",
-#   
-#   group_metrics = la_metrics,
-#   
-#   metric_name = "AFF_China",
-#   
-#   y_axis_label = "Affiliation(China)"
-#   
-# )
-# 
-# 
-# ## Plot 9: Latin America Russia affiliation
-# 
-# plot_group_metric(
-# 
-#   group_name = "Latin America",
-# 
-#   group_metrics = la_metrics,
-# 
-#   metric_name = "AFF_Russia",
-# 
-#   y_axis_label = "Affiliation(Russia)"
-# 
-# )
-
 
 ###############################################################################
 # plots displayed one by one 
