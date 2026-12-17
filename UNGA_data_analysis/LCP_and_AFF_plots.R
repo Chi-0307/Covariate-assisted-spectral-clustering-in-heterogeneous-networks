@@ -5,7 +5,17 @@
 ## Also produces plots for Affiliation for the above mentioned organizations(for each of the methods).
 ## calculating affiliations and lc proportions for different years for different institutions(say, sco, eu, brics etc.)
 ###############################################################################
-
+# UNGA clustering: BRICS, SCO, and LA only
+# Years: 1990-2000
+# K = 3
+# Methods:
+#   1. Multi-Cov-SC
+#   2. Uni-Cov-SC
+#   3. Multi-SC
+#   4. Uni-SC
+#
+# Outputs: 9 plots displayed
+###############################################################################
 library(future)
 library(future.apply)
 library(parallel)
